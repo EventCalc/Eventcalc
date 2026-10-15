@@ -523,6 +523,54 @@ input[type=range]::-webkit-slider-thumb {
 .btn-row .spacer { flex:1; }
 @media(max-width:480px) { .btn-row .spacer { display:none; } .btn-row { justify-content:stretch; } .btn-row .btn { flex:1; } }
 
+
+/* ─── NAVEGACIÓN PEGADA ABAJO ─── */
+.nav-sticky{position:sticky;bottom:0;z-index:150;margin:var(--sp3) calc(var(--sp2)*-1) 0;padding:10px var(--sp2) calc(10px + env(safe-area-inset-bottom));
+  background:var(--bg,#0d0d0d);border-top:1px solid var(--line2);box-shadow:0 -8px 20px rgba(0,0,0,.35);flex-direction:column;align-items:stretch;gap:8px}
+.nav-sticky .nav-row{display:flex;gap:var(--sp1);align-items:center;width:100%}
+.nav-sticky .nav-row .spacer{flex:1}
+.nav-hint{font-size:.8rem;color:var(--t2);text-align:center;line-height:1.35}
+.nav-hint b{color:var(--a)}
+@keyframes ecpulse{0%,100%{box-shadow:0 0 0 0 var(--a-dim)}50%{box-shadow:0 0 0 8px var(--a-dim)}}
+.btn.pulse:not(:disabled){animation:ecpulse 1.4s ease-in-out 3}
+.step-item.clk{cursor:pointer}
+.step-item.clk:hover .step-label{color:var(--t1)}
+.step-help{background:var(--a-dim);border:1px solid var(--a);border-radius:12px;padding:10px 14px;margin-bottom:var(--sp2);font-size:.88rem;color:var(--t1);line-height:1.4}
+@media(max-width:480px){.step-label.active{display:inline}}
+/* cuenta / nube */
+.acct-wrap{position:relative}
+.user-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:240px;background:var(--s1,#161616);border:1px solid var(--line2);border-radius:12px;padding:8px;z-index:400;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.user-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--t1);font:inherit;font-size:.85rem;padding:9px 10px;border-radius:8px;cursor:pointer}
+.user-menu button:hover{background:var(--a-dim)}
+.um-mail{font-size:.75rem;color:var(--t3);padding:6px 10px;word-break:break-all}
+#sync-status{font-size:.72rem;padding:2px 10px 8px}
+/* panel dueña */
+.adm-overlay{display:none;position:fixed;inset:0;z-index:600;background:var(--bg,#0d0d0d);overflow:auto;-webkit-overflow-scrolling:touch}
+.adm-overlay.open{display:block}
+.adm-wrap{max-width:900px;margin:0 auto;padding:16px}
+.adm-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.adm-hd h2{font-size:1.15rem;margin:0}
+.adm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.adm-tile{background:var(--s1,#161616);border:1px solid var(--line2);border-radius:12px;padding:12px;text-align:center}
+.adm-tile b{display:block;font-size:1.4rem;color:var(--a)}.adm-tile span{font-size:.72rem;color:var(--t3)}
+.adm-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.adm-bar input{flex:1;min-width:160px;padding:10px;border-radius:10px;border:1px solid var(--line2);background:var(--s1,#161616);color:var(--t1);font:inherit}
+.adm-btn{padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--s1,#161616);color:var(--t1);font:inherit;font-size:.8rem;cursor:pointer}
+.adm-card{background:var(--s1,#161616);border:1px solid var(--line2);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.adm-top{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--t1);font:inherit;padding:12px;cursor:pointer;flex-wrap:wrap}
+.adm-who{flex:1;min-width:200px}.adm-mail{display:block;font-weight:600;word-break:break-all}.adm-sub{display:block;font-size:.74rem;color:var(--t3)}
+.adm-chips{font-size:.76rem;color:var(--a)}.adm-arr{color:var(--t3)}
+.adm-det{padding:0 12px 12px}.adm-sec h4{font-size:.85rem;margin:14px 0 6px}
+.adm-t{width:100%;border-collapse:collapse;font-size:.76rem;display:block;overflow-x:auto}
+.adm-t th,.adm-t td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.adm-d{margin:4px 0}.adm-d summary{cursor:pointer;font-size:.82rem;padding:4px 0}
+.adm-none,.adm-empty{color:var(--t3);font-size:.82rem;padding:8px 0}.adm-empty{text-align:center;padding:30px 10px}
+.adm-row{display:flex;justify-content:space-between;font-size:.82rem;padding:4px 0;border-bottom:1px solid var(--line)}
+.sync-consent{display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px}
+.sync-box{background:var(--s1,#161616);border:1px solid var(--line2);border-radius:16px;padding:20px;max-width:420px;width:100%}
+.sync-box h3{margin:0 0 8px}.sync-box p{font-size:.86rem;color:var(--t2);line-height:1.45;margin:0 0 10px}
+.sync-box .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sync-box .row .btn{flex:1}
+
 /* ─── RESULTADO PRINCIPAL ─────────────────────────────── */
 .result-main {
   display:flex; align-items:center; justify-content:space-between;
@@ -1030,7 +1078,7 @@ input[type=range]::-webkit-slider-thumb {
     <a href="#app" class="btn-hero">
       Calcular mi primer evento →
     </a>
-    <span class="hero-note">Gratis · Sin registro · Funciona en tu celular</span>
+    <span class="hero-note">Gratis · Funciona en tu celular</span>
   </div>
   <div class="hero-proof">
     <div class="proof-item"><div class="proof-dot"></div>Sin Excel</div>
@@ -1212,7 +1260,7 @@ input[type=range]::-webkit-slider-thumb {
 <!-- CTA FINAL -->
 <section class="cta-final">
   <h2>¿Listo para tu<br>primer cálculo <span class="hi">gratuito?</span></h2>
-  <p>Sin registro, sin tarjeta, sin instalar nada. Funciona directo en tu celular.</p>
+  <p>Sin tarjeta y sin instalar nada. Funciona directo en tu celular.</p>
   <a href="#app" class="btn-hero">Empezar gratis →</a>
 </section>
 
@@ -1246,6 +1294,17 @@ input[type=range]::-webkit-slider-thumb {
     <button class="neg-nav-btn" onclick="openNegocio()" aria-label="Abrir módulo Mi Negocio">
       📊 Mi Negocio
     </button>
+    <div class="acct-wrap">
+      <button class="neg-nav-btn" onclick="toggleUserMenu(event)" aria-label="Mi cuenta">👤 Cuenta</button>
+      <div class="user-menu" id="user-menu">
+        <div class="um-mail" id="um-mail"></div>
+        <div id="sync-status">☁️ Solo en este dispositivo</div>
+        <button id="um-admin" style="display:none" onclick="openAdmin()">👑 Ver usuarios y sus datos</button>
+        <button onclick="backupDownload()">⬇️ Descargar respaldo</button>
+        <button onclick="backupPick()">⬆️ Cargar respaldo</button>
+        <button onclick="doLogout2()">Cerrar sesión</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1263,21 +1322,23 @@ input[type=range]::-webkit-slider-thumb {
 
   <!-- INDICADOR DE PASOS -->
   <div class="steps" id="steps-bar">
-    <div class="step-item">
+    <div class="step-item clk" onclick="stepClick(1)" role="button" tabindex="0">
       <div class="step-circle active" id="sc1">1</div>
       <span class="step-label active" id="sl1">Servicio</span>
     </div>
     <div class="step-bar"></div>
-    <div class="step-item">
+    <div class="step-item clk" onclick="stepClick(2)" role="button" tabindex="0">
       <div class="step-circle" id="sc2">2</div>
       <span class="step-label" id="sl2">Precio y personas</span>
     </div>
     <div class="step-bar"></div>
-    <div class="step-item">
+    <div class="step-item clk" onclick="stepClick(3)" role="button" tabindex="0">
       <div class="step-circle" id="sc3">3</div>
       <span class="step-label" id="sl3">Lista y ganancia</span>
     </div>
   </div>
+
+  <div class="step-help" id="step-help"></div>
 
   <!-- ══════════════════════════════════════════════════
        PASO 1 — ELEGIR SERVICIO
@@ -1332,11 +1393,14 @@ input[type=range]::-webkit-slider-thumb {
       </div>
     </div>
 
-    <div class="btn-row">
-      <span class="spacer"></span>
-      <button class="btn btn-prim" id="btn-step1" onclick="goTo(2)" disabled>
-        Continuar →
-      </button>
+    <div class="btn-row nav-sticky">
+      <div class="nav-hint" id="nav-hint-1">👆 Elige un servicio arriba para continuar</div>
+      <div class="nav-row">
+        <span class="spacer"></span>
+        <button class="btn btn-prim" id="btn-step1" onclick="goTo(2)" disabled>
+          Continuar →
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1462,10 +1526,13 @@ input[type=range]::-webkit-slider-thumb {
       </div>
     </div>
 
-    <div class="btn-row">
-      <button class="btn btn-ghost" onclick="goTo(1)">← Volver</button>
-      <span class="spacer"></span>
-      <button class="btn btn-prim" onclick="doCalculate()">Ver lista y ganancia →</button>
+    <div class="btn-row nav-sticky">
+      <div class="nav-hint" id="nav-hint-2"></div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="goTo(1)">← Volver</button>
+        <span class="spacer"></span>
+        <button class="btn btn-prim" id="btn-step2" onclick="doCalculate()">Ver lista y ganancia →</button>
+      </div>
     </div>
   </div>
 
@@ -1561,11 +1628,14 @@ input[type=range]::-webkit-slider-thumb {
     </div>
 
     <!-- ACCIONES -->
-    <div class="btn-row" id="p3-actions">
-      <button class="btn btn-ghost" onclick="goTo(2)">← Ajustar</button>
-      <button class="btn btn-ghost" onclick="saveEvent()">💾 Guardar</button>
-      <span class="spacer"></span>
-      <button class="btn btn-prim" id="btn-nuevo" onclick="tryNewCalc()">+ Nuevo cálculo</button>
+    <div class="btn-row nav-sticky" id="p3-actions">
+      <div class="nav-hint">✅ Listo. Guarda este cálculo o ajusta los datos.</div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="goTo(2)">← Ajustar</button>
+        <button class="btn btn-ghost" onclick="saveEvent()">💾 Guardar</button>
+        <span class="spacer"></span>
+        <button class="btn btn-prim" id="btn-nuevo" onclick="tryNewCalc()">+ Nuevo cálculo</button>
+      </div>
     </div>
   </div>
 
@@ -1584,6 +1654,24 @@ input[type=range]::-webkit-slider-thumb {
 
 
 <!-- ── AUTH MODAL ── -->
+<input type="file" id="backup-file" accept=".json,application/json" style="display:none" onchange="backupLoad(this)">
+<div class="sync-consent" id="sync-consent">
+  <div class="sync-box">
+    <h3>☁️ ¿Guardar tus datos en tu cuenta?</h3>
+    <p>Así tus recetas, precios y eventos no se pierden y los ves en cualquier celular o computadora donde entres con tu correo.</p>
+    <p>Los datos guardados (servicios, precios, eventos y gastos) también los puede ver <strong>la dueña de EventCalc</strong>. Si prefieres, se quedan solo en este dispositivo.</p>
+    <div class="row">
+      <button class="btn btn-prim" onclick="syncConsent(true)">Sí, guardar en mi cuenta</button>
+      <button class="btn btn-ghost" onclick="syncConsent(false)">Solo en este dispositivo</button>
+    </div>
+  </div>
+</div>
+<div class="adm-overlay" id="adm-overlay">
+  <div class="adm-wrap">
+    <div class="adm-hd"><h2>👑 Usuarios de EventCalc</h2><div><button class="adm-btn" onclick="admLoad()">↻ Actualizar</button> <button class="adm-btn" onclick="closeAdmin()">✕ Cerrar</button></div></div>
+    <div id="adm-body"></div>
+  </div>
+</div>
 <div class="auth-overlay" id="auth-overlay" style="display:none;">
   <div class="auth-card">
     <div class="auth-logo">
@@ -1657,7 +1745,7 @@ input[type=range]::-webkit-slider-thumb {
     <button class="btn btn-prim" style="width:100%;justify-content:center;" onclick="closeOnboarding()">
       Empezar mi primer cálculo →
     </button>
-    <div class="ob-note">Gratis · Sin registro · Funciona en tu celular</div>
+    <div class="ob-note">Gratis · Funciona en tu celular</div>
   </div>
 </div>
 
@@ -2207,6 +2295,8 @@ function selectSrv(id) {
   const el = document.getElementById('sc-' + id);
   if (el) { el.classList.add('sel'); el.setAttribute('aria-checked','true'); }
   document.getElementById('btn-step1').disabled = false;
+  { const b = document.getElementById('btn-step1'); b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }
+  refreshNav();
   document.getElementById('custom-body').classList.remove('open');
   const hd = document.getElementById('custom-hd');
   hd.classList.remove('open'); hd.setAttribute('aria-expanded','false');
@@ -2348,7 +2438,33 @@ function goTo(n) {
   if (n === 2) fillP2();
   if (n === 3) renderResults();
   window.scrollTo({ top:0, behavior:'smooth' });
+  refreshNav();
 }
+function stepClick(n) {
+  if (n === S.step) return;
+  if (n < S.step) { goTo(n); return; }
+  if (n === 2 || n === 3) {
+    if (!S.service) { showToast('Primero elige un servicio','👆'); return; }
+    if (n === 3) { doCalculate(); return; }
+    goTo(2);
+  }
+}
+const STEP_HELP = {
+  1: '<b>Paso 1 de 3:</b> toca el servicio que vas a cotizar. Luego presiona <b>Continuar</b> (botón abajo).',
+  2: '<b>Paso 2 de 3:</b> pon el número de personas y revisa el precio. Cuando esté listo, presiona <b>Ver lista y ganancia</b> (botón abajo).',
+  3: '<b>Paso 3 de 3:</b> aquí está tu lista de compras y tu ganancia. Guarda el cálculo o ajusta datos con los botones de abajo.'
+};
+function refreshNav() {
+  try {
+    const hp = document.getElementById('step-help');
+    if (hp) hp.innerHTML = STEP_HELP[S.step] || '';
+    const h1 = document.getElementById('nav-hint-1'), b1 = document.getElementById('btn-step1');
+    if (h1) h1.innerHTML = S.service ? '✅ <b>' + (S.service.name||'').replace(/[<>&]/g,'') + '</b> elegido. Presiona <b>Continuar</b>' : '👆 Elige un servicio arriba para continuar';
+    const h2 = document.getElementById('nav-hint-2'), lp = document.getElementById('lp-precio');
+    if (h2) { const t = lp ? lp.textContent.trim() : ''; h2.innerHTML = t && t !== '—' ? 'Cobrarías <b>' + t + '</b> por persona · sigue para ver tu lista y ganancia' : 'Revisa personas y precio, luego sigue'; }
+  } catch (e) {}
+}
+setInterval(function(){ if (S.step === 2) refreshNav(); }, 600);
 
 /* ════════════════════════════════════════════════════════
    PASO 2 — llenar
@@ -3606,7 +3722,7 @@ const FAQS = [
   },
   {
     q: '¿Mis datos se guardan en algún servidor?',
-    a: 'No. Todo se guarda en tu propio teléfono o computadora. No hay cuenta, no hay servidor, no hay base de datos. Tus precios e ingredientes son completamente privados.'
+    a: 'Se guardan en tu dispositivo. Si aceptas el aviso al entrar, también se copian a tu cuenta para que no se pierdan y los veas en otros dispositivos; esos datos los puede ver la dueña de EventCalc. Si prefieres, elige “Solo en este dispositivo”.'
   },
   {
     q: '¿Por qué solo 5 cálculos gratis?',
@@ -4303,6 +4419,413 @@ renderGastos();
 
 
 </script>
+<script id="ec-sync">
+/* ════════════════════════════════════════════════════════
+   ☁️ GUARDADO EN LA NUBE (por cuenta) + PANEL DE DUEÑA
+   Lo que guardas en este dispositivo se copia a tu cuenta
+   y se carga solo en cualquier otro celular o computadora.
+════════════════════════════════════════════════════════ */
+var SYNC_KEYS = ['ec-mis-servicios','ec-borradores','ec-precios','ec-neg-eventos','ec-neg-gastos','ec-neg-meta','ec2-hist'];
+var SYNC_ARR  = { 'ec-mis-servicios':1, 'ec-neg-eventos':1, 'ec-neg-gastos':1, 'ec2-hist':1 };
+var SYNC_META = 'ec-sync-meta';
+var _syncApplying = false, _syncOn = false, _syncBusy = false, _syncTimer = null, _syncLastPull = 0, _syncErrShown = false;
+var _rawSet = Storage.prototype.setItem;
+
+function smGet() { try { return JSON.parse(localStorage.getItem(SYNC_META) || '{}'); } catch (e) { return {}; } }
+function smSet(m) { try { _rawSet.call(localStorage, SYNC_META, JSON.stringify(m)); } catch (e) {} }
+
+// Cada vez que se guarda algo importante, se anota la hora y se programa el envío a la nube
+Storage.prototype.setItem = function (k, v) {
+  _rawSet.call(this, k, v);
+  if (this === localStorage && !_syncApplying && SYNC_KEYS.indexOf(k) >= 0) {
+    var m = smGet(); m.ts = m.ts || {}; m.ts[k] = Date.now(); m.dirty = true; smSet(m);
+    if (_syncOn) syncSchedule();
+  }
+};
+
+function syncToken() {
+  var s = EC_USER;
+  if (!s) return Promise.reject(new Error('sin sesión'));
+  if (Date.now() / 1000 < (s.expires_at || 0) - 60) return Promise.resolve(s.access_token);
+  return sbPost('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh_token }, null).then(function (r) {
+    if (!r.access_token) throw new Error('No se pudo renovar la sesión');
+    r.expires_at = r.expires_at || (Math.floor(Date.now() / 1000) + (r.expires_in || 3600));
+    EC_USER = r;
+    try { _rawSet.call(localStorage, 'ec-session', JSON.stringify(r)); } catch (e) {}
+    return r.access_token;
+  });
+}
+function syncHeaders(tok, extra) {
+  var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + tok, 'Accept': 'application/json' };
+  for (var k in (extra || {})) h[k] = extra[k];
+  return h;
+}
+function syncBuildLocal() {
+  var m = smGet(), out = {};
+  SYNC_KEYS.forEach(function (k) {
+    var v = localStorage.getItem(k);
+    if (v !== null) out[k] = { v: v, ts: (m.ts && m.ts[k]) || 0 };
+  });
+  return out;
+}
+function syncFetch() {
+  return syncToken().then(function (tok) {
+    return fetch(SB_URL + '/rest/v1/user_data?user_id=eq.' + EC_USER.user.id + '&select=data,updated_at', { headers: syncHeaders(tok) });
+  }).then(function (r) {
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }).then(function (rows) { return rows && rows[0] ? (rows[0].data || {}) : null; });
+}
+function syncPush(blob) {
+  return syncToken().then(function (tok) {
+    var u = EC_USER.user;
+    return fetch(SB_URL + '/rest/v1/user_data?on_conflict=user_id', {
+      method: 'POST',
+      headers: syncHeaders(tok, { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+      body: JSON.stringify({
+        user_id: u.id, email: u.email,
+        nombre: (u.user_metadata && u.user_metadata.nombre) || null,
+        data: { v: 2, keys: blob }, updated_at: new Date().toISOString()
+      })
+    });
+  }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); });
+}
+function syncFail(e) {
+  console.warn('Guardado en la nube:', e);
+  syncStatus('error');
+  var owner = EC_USER && EC_USER.user && EC_USER.user.email === OWNER_EMAIL;
+  if (owner && !_syncErrShown) {
+    _syncErrShown = true;
+    showToast('Falta crear la tabla user_data en Supabase (ver instrucciones)', '⚠️');
+  }
+}
+function syncStatus(s) {
+  var el = document.getElementById('sync-status');
+  if (!el) return;
+  var t = { off:'☁️ Solo en este dispositivo', on:'☁️ Guardado en tu cuenta', busy:'☁️ Guardando…', error:'⚠️ No se pudo guardar en la nube' };
+  el.textContent = t[s] || t.off;
+  el.style.color = s === 'error' ? 'var(--bad)' : s === 'on' ? 'var(--ok)' : 'var(--t3)';
+}
+
+// Une lo del dispositivo con lo de la nube la primera vez (no se pierde nada)
+function syncMergeVal(k, local, cloud) {
+  try {
+    var A = JSON.parse(local), B = JSON.parse(cloud);
+    if (SYNC_ARR[k] && Array.isArray(A) && Array.isArray(B)) {
+      var seen = {}, out = [];
+      A.concat(B).forEach(function (it) {
+        var key = (it && it.id != null) ? 'id' + it.id : JSON.stringify(it);
+        if (!seen[key]) { seen[key] = 1; out.push(it); }
+      });
+      return JSON.stringify(k === 'ec2-hist' ? out.slice(0, 20) : out);
+    }
+    if (k === 'ec-borradores' && A && B && typeof A === 'object') {
+      var o = {}, i;
+      for (i in B) o[i] = B[i];
+      for (i in A) o[i] = A[i];
+      return JSON.stringify(o);
+    }
+  } catch (e) {}
+  return cloud;
+}
+
+function syncRefreshState() {
+  try { PR = cargarPrecios(); } catch (e) {}
+  try {
+    NEG.eventos = loadNegData(NEG_KEY_EVENTOS);
+    NEG.gastos  = loadNegData(NEG_KEY_GASTOS);
+    NEG.meta    = JSON.parse(localStorage.getItem(NEG_KEY_META) || '{"monto":0,"precio":0,"margen":40}');
+  } catch (e) {}
+  try { S.history = loadHist(); renderHist(); } catch (e) {}
+  try { renderCatalog(); refreshNav(); } catch (e) {}
+}
+
+function syncRun() {
+  if (_syncBusy || !EC_USER) return Promise.resolve();
+  _syncBusy = true; syncStatus('busy');
+  var uid = EC_USER.user.id;
+  return syncFetch().then(function (cloud) {
+    var ck = (cloud && cloud.keys) || {};
+    var m = smGet();
+    if (m.uid && m.uid !== uid) {            // datos locales de OTRA cuenta: no se mezclan
+      SYNC_KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      m = {};
+    }
+    var firstTime = m.uid !== uid;
+    var ts = m.ts || {}, applied = [], toPush = false;
+    _syncApplying = true;
+    SYNC_KEYS.forEach(function (k) {
+      var c = ck[k], lv = localStorage.getItem(k), lt = ts[k] || 0;
+      if (firstTime) {
+        if (c && lv !== null) {
+          var mv = syncMergeVal(k, lv, c.v);
+          if (mv !== c.v) toPush = true;
+          if (mv !== lv) { _rawSet.call(localStorage, k, mv); applied.push(k); }
+          ts[k] = Date.now();
+        } else if (c) { _rawSet.call(localStorage, k, c.v); applied.push(k); ts[k] = c.ts || 0; }
+        else if (lv !== null) { ts[k] = Date.now(); toPush = true; }
+      } else {
+        if (c && (c.ts || 0) > lt) { _rawSet.call(localStorage, k, c.v); applied.push(k); ts[k] = c.ts; }
+        else if (lv !== null && (!c || lt > (c.ts || 0))) { toPush = true; if (!ts[k]) ts[k] = Date.now(); }
+      }
+    });
+    _syncApplying = false;
+    m.uid = uid; m.ts = ts; m.dirty = toPush; smSet(m);
+    if (applied.length) syncRefreshState();
+    if (!toPush) return;
+    return syncPush(syncBuildLocal()).then(function () { var mm = smGet(); mm.dirty = false; smSet(mm); });
+  }).then(function () { _syncLastPull = Date.now(); syncStatus('on'); })
+    .catch(syncFail)
+    .then(function () { _syncApplying = false; _syncBusy = false; });
+}
+function syncSchedule() {
+  clearTimeout(_syncTimer);
+  syncStatus('busy');
+  _syncTimer = setTimeout(syncPushNow, 2500);
+}
+function syncPushNow() {
+  clearTimeout(_syncTimer);
+  if (!_syncOn || !EC_USER) return Promise.resolve();
+  if (_syncBusy) { syncSchedule(); return Promise.resolve(); }
+  _syncBusy = true;
+  return syncPush(syncBuildLocal())
+    .then(function () { var m = smGet(); m.dirty = false; smSet(m); syncStatus('on'); })
+    .catch(syncFail)
+    .then(function () { _syncBusy = false; });
+}
+
+/* ── Aviso y permiso para guardar en la nube ───────────── */
+function syncConsentKey() { return 'ec-sync-ok-' + EC_USER.user.id; }
+function syncStart() {
+  if (!EC_USER || !EC_USER.user) return;
+  var isOwner = EC_USER.user.email === OWNER_EMAIL, key = syncConsentKey(), ok = null;
+  try { ok = localStorage.getItem(key); } catch (e) {}
+  if (!ok && isOwner) { try { localStorage.setItem(key, 'yes'); } catch (e) {} ok = 'yes'; }
+  if (ok === 'yes') { _syncOn = true; syncRun(); }
+  else { syncStatus('off'); if (!ok) { var d = document.getElementById('sync-consent'); if (d) d.style.display = 'flex'; } }
+}
+function syncConsent(yes) {
+  try { localStorage.setItem(syncConsentKey(), yes ? 'yes' : 'no'); } catch (e) {}
+  var d = document.getElementById('sync-consent'); if (d) d.style.display = 'none';
+  if (yes) { _syncOn = true; syncRun(); showToast('Tus datos se guardan en tu cuenta', '☁️'); }
+  else showToast('Se guardan solo en este dispositivo', '👍');
+}
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible' && _syncOn && !_syncBusy && Date.now() - _syncLastPull > 60000 && S.step === 1) syncRun();
+});
+
+/* ── Menú de cuenta ───────────── */
+function toggleUserMenu(ev) {
+  if (ev) ev.stopPropagation();
+  var m = document.getElementById('user-menu'); if (!m) return;
+  var open = m.style.display !== 'block';
+  m.style.display = open ? 'block' : 'none';
+  if (open && EC_USER) {
+    document.getElementById('um-mail').textContent = EC_USER.user.email || '';
+    document.getElementById('um-admin').style.display = EC_USER.user.email === OWNER_EMAIL ? '' : 'none';
+    syncStatus(_syncOn ? 'on' : 'off');
+  }
+}
+document.addEventListener('click', function (e) {
+  var m = document.getElementById('user-menu');
+  if (m && m.style.display === 'block' && !m.contains(e.target)) m.style.display = 'none';
+});
+function doLogout2() {
+  var finish = function (clear) {
+    if (clear) {
+      SYNC_KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      try { localStorage.removeItem(SYNC_META); } catch (e) {}
+    }
+    try { localStorage.removeItem('ec-session'); } catch (e) {}
+    EC_USER = null; EC_PROFILE = null; _syncOn = false;
+    location.reload();
+  };
+  if (!_syncOn) return finish(false);
+  syncPushNow().then(function () { finish(!smGet().dirty); }).catch(function () { finish(false); });
+}
+
+/* ── Respaldo en archivo ───────────── */
+function backupDownload() {
+  var o = { app: 'eventcalc', v: 1, fecha: new Date().toISOString(), keys: {} };
+  SYNC_KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v !== null) o.keys[k] = v; });
+  downloadText('eventcalc-respaldo-' + fechaLocal() + '.json', JSON.stringify(o), 'application/json');
+  showToast('Respaldo descargado', '⬇️');
+}
+function backupPick() { var i = document.getElementById('backup-file'); if (i) { i.value = ''; i.click(); } }
+function backupLoad(inp) {
+  var f = inp.files && inp.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    try {
+      var o = JSON.parse(r.result);
+      if (!o || o.app !== 'eventcalc' || !o.keys) throw new Error('x');
+      if (!confirm('Esto reemplaza tus recetas, precios y eventos de este dispositivo por los del respaldo. ¿Continuar?')) return;
+      Object.keys(o.keys).forEach(function (k) { if (SYNC_KEYS.indexOf(k) >= 0) localStorage.setItem(k, o.keys[k]); });
+      showToast('Respaldo cargado', '✓');
+      setTimeout(function () { location.reload(); }, 700);
+    } catch (e) { showToast('Ese archivo no es un respaldo de EventCalc', '⚠️'); }
+  };
+  r.readAsText(f);
+}
+function downloadText(name, text, type) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ════════════════════════════════════════════════════════
+   👑 PANEL DE DUEÑA — ver lo que guardó cada cuenta
+════════════════════════════════════════════════════════ */
+var ADM = { rows: [], users: [], q: '', open: {} };
+function admEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+function admMoney(n) { return '$' + Math.round(+n || 0).toLocaleString('es-MX'); }
+function admGet(row, key, def) {
+  try { var k = row && row.data && row.data.keys && row.data.keys[key]; return k ? JSON.parse(k.v) : def; } catch (e) { return def; }
+}
+function admAgo(iso) {
+  if (!iso) return 'nunca';
+  var d = (Date.now() - new Date(iso).getTime()) / 86400000;
+  if (d < 1 / 24) return 'hace minutos';
+  if (d < 1) return 'hace ' + Math.round(d * 24) + ' h';
+  if (d < 2) return 'ayer';
+  if (d < 31) return 'hace ' + Math.round(d) + ' días';
+  return new Date(iso).toLocaleDateString('es-MX', { day:'2-digit', month:'short', year:'numeric' });
+}
+function openAdmin() {
+  if (!EC_USER || EC_USER.user.email !== OWNER_EMAIL) return;
+  var m = document.getElementById('user-menu'); if (m) m.style.display = 'none';
+  document.getElementById('adm-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  admLoad();
+}
+function closeAdmin() {
+  document.getElementById('adm-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function admFetch(path, tok) {
+  return fetch(SB_URL + path, { headers: syncHeaders(tok) }).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)); });
+}
+function admLoad() {
+  var body = document.getElementById('adm-body');
+  body.innerHTML = '<div class="adm-empty">Cargando cuentas…</div>';
+  syncToken().then(function (tok) {
+    return Promise.all([
+      admFetch('/rest/v1/user_data?select=user_id,email,nombre,updated_at,created_at,data&order=updated_at.desc', tok),
+      admFetch('/rest/v1/profiles?select=*', tok).catch(function () { return []; }),
+      admFetch('/rest/v1/calculos?select=user_id,created_at&order=created_at.desc&limit=5000', tok).catch(function () { return []; })
+    ]);
+  }).then(function (res) {
+    var rows = res[0], profs = res[1], calcs = res[2], map = {};
+    (Array.isArray(profs) ? profs : []).forEach(function (p) { map[p.id] = { id: p.id, email: p.email || '', nombre: p.nombre || '', plan: p.plan || 'free', created: p.created_at }; });
+    rows.forEach(function (r) {
+      var u = map[r.user_id] || (map[r.user_id] = { id: r.user_id, plan: 'free' });
+      u.email = u.email || r.email; u.nombre = u.nombre || r.nombre; u.row = r; u.created = u.created || r.created_at;
+    });
+    var cnt = {}; (Array.isArray(calcs) ? calcs : []).forEach(function (c) { cnt[c.user_id] = (cnt[c.user_id] || 0) + 1; });
+    ADM.users = Object.keys(map).map(function (id) { var u = map[id]; u.calcs = cnt[id] || 0; return u; })
+      .sort(function (a, b) { return new Date((b.row && b.row.updated_at) || b.created || 0) - new Date((a.row && a.row.updated_at) || a.created || 0); });
+    ADM.rows = rows;
+    admRender();
+  }).catch(function (e) {
+    body.innerHTML = '<div class="adm-empty">⚠️ No se pudo leer la información.<br><small>' + admEsc(e.message) +
+      '</small><br><br>Revisa que ya ejecutaste el SQL de <strong>user_data</strong> en Supabase (Editor SQL) y que entraste con tu correo de dueña.</div>';
+  });
+}
+function admStats(u) {
+  var r = u.row, ev = admGet(r, 'ec-neg-eventos', []), sv = admGet(r, 'ec-mis-servicios', []), hi = admGet(r, 'ec2-hist', []);
+  var ventas = 0, gan = 0; ev.forEach(function (e) { ventas += +e.precioTot || 0; gan += +e.ganancia || 0; });
+  return { ev: ev, sv: sv, hi: hi, ventas: ventas, gan: gan };
+}
+function admRender() {
+  var body = document.getElementById('adm-body');
+  var tot = { u: ADM.users.length, d: 0, ev: 0, ventas: 0, calcs: 0 };
+  ADM.users.forEach(function (u) { tot.calcs += u.calcs; if (u.row) { tot.d++; var s = admStats(u); tot.ev += s.ev.length; tot.ventas += s.ventas; } });
+  body.innerHTML =
+    '<div class="adm-tiles">' +
+      '<div class="adm-tile"><b>' + tot.u + '</b><span>Cuentas</span></div>' +
+      '<div class="adm-tile"><b>' + tot.d + '</b><span>Con datos guardados</span></div>' +
+      '<div class="adm-tile"><b>' + tot.calcs + '</b><span>Cálculos hechos</span></div>' +
+      '<div class="adm-tile"><b>' + tot.ev + '</b><span>Eventos registrados</span></div>' +
+    '</div>' +
+    '<div class="adm-bar"><input id="adm-q" type="search" placeholder="Buscar por correo o nombre" value="' + admEsc(ADM.q) + '" oninput="ADM.q=this.value;admList()">' +
+    '<button class="adm-btn" onclick="admExport()">⬇️ Todo (JSON)</button><button class="adm-btn" onclick="admCsv()">⬇️ Eventos (CSV)</button></div>' +
+    '<div id="adm-list"></div>';
+  admList();
+}
+function admList() {
+  var q = (ADM.q || '').toLowerCase(), el = document.getElementById('adm-list');
+  var list = ADM.users.filter(function (u) { return !q || ((u.email || '') + ' ' + (u.nombre || '')).toLowerCase().indexOf(q) >= 0; });
+  if (!list.length) { el.innerHTML = '<div class="adm-empty">No hay cuentas que coincidan.</div>'; return; }
+  el.innerHTML = list.map(function (u) {
+    var s = u.row ? admStats(u) : null, open = !!ADM.open[u.id];
+    return '<div class="adm-card">' +
+      '<button class="adm-top" onclick="admToggle(\'' + admEsc(u.id) + '\')" aria-expanded="' + open + '">' +
+        '<span class="adm-who"><span class="adm-mail">' + admEsc(u.email || '(sin correo)') + '</span>' +
+        '<span class="adm-sub">' + admEsc(u.nombre || 'Sin nombre') + ' · plan ' + admEsc(u.plan) + ' · ' + u.calcs + ' cálculos · activa ' + admAgo(u.row ? u.row.updated_at : u.created) + '</span></span>' +
+        '<span class="adm-chips">' + (s ? s.sv.length + ' servicios · ' + s.ev.length + ' eventos · ' + admMoney(s.ventas) : 'sin datos guardados') + '</span>' +
+        '<span class="adm-arr">' + (open ? '▴' : '▾') + '</span></button>' +
+      (open ? '<div class="adm-det">' + admDetail(u) + '</div>' : '') + '</div>';
+  }).join('');
+}
+function admToggle(id) { ADM.open[id] = !ADM.open[id]; admList(); }
+function admDetail(u) {
+  if (!u.row) return '<div class="adm-empty">Esta cuenta aún no ha guardado nada en la nube (no aceptó el aviso o todavía no usa la calculadora).</div>';
+  var r = u.row, s = admStats(u), h = '';
+  var sec = function (t, inner) { return '<div class="adm-sec"><h4>' + t + '</h4>' + inner + '</div>'; };
+  h += sec('📅 Eventos registrados (' + s.ev.length + ') · ventas ' + admMoney(s.ventas) + ' · ganancia ' + admMoney(s.gan),
+    s.ev.length ? '<table class="adm-t"><tr><th>Fecha</th><th>Servicio</th><th>Cliente</th><th>Pers.</th><th>Cobro</th><th>Ganancia</th></tr>' +
+      s.ev.map(function (e) { return '<tr><td>' + admEsc(e.fecha) + '</td><td>' + admEsc(e.servicio) + '</td><td>' + admEsc(e.cliente) + '</td><td>' + admEsc(e.personas) + '</td><td>' + admMoney(e.precioTot) + '</td><td>' + admMoney(e.ganancia) + '</td></tr>'; }).join('') + '</table>' : '<p class="adm-none">Sin eventos.</p>');
+  h += sec('💾 Cotizaciones guardadas (' + s.hi.length + ')',
+    s.hi.length ? '<table class="adm-t"><tr><th>Fecha</th><th>Servicio</th><th>Cliente</th><th>Pers.</th><th>Precio p/p</th><th>Total</th></tr>' +
+      s.hi.map(function (e) { return '<tr><td>' + admEsc(e.fecha) + '</td><td>' + admEsc(e.srv) + '</td><td>' + admEsc(e.cliente) + '</td><td>' + admEsc(e.personas) + '</td><td>' + admMoney(e.precioPP) + '</td><td>' + admMoney(e.precioTot) + '</td></tr>'; }).join('') + '</table>' : '<p class="adm-none">Ninguna.</p>');
+  h += sec('⭐ Servicios que creó (' + s.sv.length + ')',
+    s.sv.length ? s.sv.map(function (v) {
+      return '<details class="adm-d"><summary>' + admEsc(v.icon || '⭐') + ' ' + admEsc(v.name) + ' · ' + ((v.ings || []).length) + ' ingredientes</summary>' +
+        '<table class="adm-t"><tr><th>Ingrediente</th><th>Cant.</th><th>Costo</th></tr>' +
+        (v.ings || []).map(function (i) { return '<tr><td>' + admEsc(i.name) + '</td><td>' + admEsc(i.qty) + ' ' + admEsc(i.unit) + '</td><td>' + admMoney(i.costo) + '</td></tr>'; }).join('') + '</table></details>';
+    }).join('') : '<p class="adm-none">Ninguno.</p>');
+  var dr = admGet(r, 'ec-borradores', {}), names = Object.keys(dr);
+  h += sec('✏️ Servicios del catálogo que modificó (' + names.length + ')',
+    names.length ? names.map(function (id) {
+      var d = dr[id] || {}, srv = (typeof CATALOG !== 'undefined' ? CATALOG : []).filter(function (c) { return c.id === id; })[0];
+      return '<details class="adm-d"><summary>' + admEsc(srv ? srv.name : id) + ' · ' + ((d.ings || []).length) + ' ingredientes' + (d.conf && d.conf.precioFijo ? ' · precio propio ' + admMoney(d.conf.precioFijo) : '') + '</summary>' +
+        '<table class="adm-t"><tr><th>Ingrediente</th><th>Cant.</th><th>Costo</th></tr>' +
+        (d.ings || []).map(function (i) { return '<tr><td>' + admEsc(i.name) + '</td><td>' + admEsc(i.qty) + ' ' + admEsc(i.unit) + '</td><td>' + admMoney(i.costo) + '</td></tr>'; }).join('') + '</table></details>';
+    }).join('') : '<p class="adm-none">Ninguno.</p>');
+  var pr = admGet(r, 'ec-precios', null);
+  if (pr && pr.insumos) {
+    var con = pr.insumos.filter(function (i) { return +i.precio > 0; });
+    h += sec('🏷️ Mis precios (' + con.length + ' insumos con precio, ' + (pr.recetas || []).length + ' recetas)',
+      '<details class="adm-d"><summary>Ver insumos</summary><table class="adm-t"><tr><th>Insumo</th><th>Precio</th><th>Paquete</th></tr>' +
+      con.map(function (i) { return '<tr><td>' + admEsc(i.name) + '</td><td>' + admMoney(i.precio) + '</td><td>' + admEsc(i.cant) + ' ' + admEsc(i.unit) + '</td></tr>'; }).join('') + '</table></details>');
+  }
+  var gf = admGet(r, 'ec-neg-gastos', []), mt = admGet(r, 'ec-neg-meta', null);
+  h += sec('💸 Gastos fijos y meta',
+    (gf.length ? gf.map(function (g) { return '<div class="adm-row">' + admEsc(g.nombre) + ' <span>' + admMoney(g.monto) + '/mes</span></div>'; }).join('') : '<p class="adm-none">Sin gastos fijos.</p>') +
+    (mt && +mt.monto > 0 ? '<div class="adm-row">Meta mensual <span>' + admMoney(mt.monto) + '</span></div>' : ''));
+  return h;
+}
+function admExport() {
+  var o = ADM.users.map(function (u) {
+    var k = {}; if (u.row && u.row.data && u.row.data.keys) Object.keys(u.row.data.keys).forEach(function (key) { try { k[key] = JSON.parse(u.row.data.keys[key].v); } catch (e) {} });
+    return { email: u.email, nombre: u.nombre, plan: u.plan, calculos: u.calcs, ultima_actividad: u.row ? u.row.updated_at : null, datos: k };
+  });
+  downloadText('eventcalc-cuentas-' + fechaLocal() + '.json', JSON.stringify(o, null, 2), 'application/json');
+}
+function admCsv() {
+  var cell = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  var lines = [['correo','nombre','fecha','servicio','cliente','personas','precio_por_persona','total_cobrado','costo_total','ganancia'].join(',')];
+  ADM.users.forEach(function (u) {
+    if (!u.row) return;
+    admGet(u.row, 'ec-neg-eventos', []).forEach(function (e) {
+      lines.push([u.email, u.nombre, e.fecha, e.servicio, e.cliente, e.personas, e.precioPP, e.precioTot, e.costoTot, e.ganancia].map(cell).join(','));
+    });
+  });
+  downloadText('eventcalc-eventos-' + fechaLocal() + '.csv', '﻿' + lines.join('\n'), 'text/csv');
+}
+</script>
+
 <script id="ec-auth">
 /* == EVENTCALC AUTH == */
 var SB_URL = 'https://niucdtwlhhltkyeoevkw.supabase.co';
@@ -4323,8 +4846,8 @@ function sbGet(path, token) {
   return fetch(SB_URL + path, { headers: headers }).then(function(r){ return r.json(); });
 }
 
-function loadProfile(token) {
-  return sbGet('/rest/v1/profiles?select=*&limit=1', token).then(function(data) {
+function loadProfile(token, uid) {
+  return sbGet('/rest/v1/profiles?select=*&id=eq.' + uid + '&limit=1', token).then(function(data) {
     return Array.isArray(data) ? data[0] : null;
   });
 }
@@ -4395,7 +4918,7 @@ function doReset() {
 function onAuthSuccess(session) {
   EC_USER = session;
   try { localStorage.setItem('ec-session', JSON.stringify(session)); } catch(e) {}
-  loadProfile(session.access_token).then(function(profile) {
+  loadProfile(session.access_token, session.user.id).then(function(profile) {
     EC_PROFILE = profile;
     var isOwner = session.user && session.user.email === OWNER_EMAIL;
     if (isOwner && profile && profile.plan !== 'owner') {
@@ -4411,15 +4934,11 @@ function onAuthSuccess(session) {
     updateUIForPlan();
     var nombre = (EC_PROFILE && EC_PROFILE.nombre) ? EC_PROFILE.nombre : 'bienvenida';
     showToast('Hola ' + nombre + '!', 'ok');
+    syncStart();
   });
 }
 
-function doLogout() {
-  EC_USER = null; EC_PROFILE = null;
-  try { localStorage.removeItem('ec-session'); } catch(e) {}
-  document.getElementById('auth-overlay').style.display = '';
-  updateUIForPlan();
-}
+function doLogout() { doLogout2(); }
 
 function updateUIForPlan() {
   if (!EC_USER) return;
@@ -4503,6 +5022,7 @@ function restoreSession() {
 }
 
 restoreSession();
+try { refreshNav(); } catch(e) {}
 
 
 </script>
