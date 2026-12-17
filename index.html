@@ -571,6 +571,19 @@ input[type=range]::-webkit-slider-thumb {
 .sync-box h3{margin:0 0 8px}.sync-box p{font-size:.86rem;color:var(--t2);line-height:1.45;margin:0 0 10px}
 .sync-box .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sync-box .row .btn{flex:1}
 
+
+/* ─── LISTAS DEL EVENTO ─── */
+.ls-grp{background:var(--s1,#161616);border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:14px}
+.ls-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ls-hd h4{margin:0;font-size:.95rem}.ls-cnt{font-size:.75rem;color:var(--t3)}
+.ls-it{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:.9rem}
+.ls-it input[type=checkbox]{width:20px;height:20px;accent-color:var(--a);flex-shrink:0}
+.ls-it span{flex:1;word-break:break-word}.ls-it.done span{text-decoration:line-through;color:var(--t3)}
+.ls-it button{background:none;border:0;color:var(--t3);font-size:1.1rem;cursor:pointer;padding:4px 8px}
+.ls-add{display:flex;gap:8px;margin-top:10px}
+.ls-add input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--line2);background:var(--bg,#0d0d0d);color:var(--t1);font:inherit}
+.ls-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ls-act .btn{flex:1;min-width:140px;justify-content:center;font-size:.8rem}
+
 /* ─── RESULTADO PRINCIPAL ─────────────────────────────── */
 .result-main {
   display:flex; align-items:center; justify-content:space-between;
@@ -1583,6 +1596,7 @@ input[type=range]::-webkit-slider-thumb {
         <button class="tab-btn" role="tab" aria-selected="true"  aria-controls="tab-compras" onclick="switchTab(this,'compras')">🛒 Lista de compras</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-resumen" onclick="switchTab(this,'resumen')">📊 Resumen financiero</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-wa"      onclick="switchTab(this,'wa')"     >💬 Compartir</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-listas" onclick="switchTab(this,'listas')">📋 Llevar y hacer</button>
       </div>
 
       <div id="tab-compras" class="tab-pane on" role="tabpanel">
@@ -1591,6 +1605,12 @@ input[type=range]::-webkit-slider-thumb {
 
       <div id="tab-resumen" class="tab-pane" role="tabpanel">
         <div id="r-fin"></div>
+      </div>
+
+      <div id="tab-listas" class="tab-pane" role="tabpanel">
+        <p style="font-size:.82rem;color:var(--t3);margin:0 0 12px">Marca lo que ya tienes listo. Se guarda solo para este evento y puedes mandarlo por WhatsApp.</p>
+        <div id="ls-wrap"></div>
+        <div class="ls-act"><button class="btn btn-green" onclick="lsShare('ambas')">💬 Enviar ambas por WhatsApp</button></div>
       </div>
 
       <div id="tab-wa" class="tab-pane" role="tabpanel">
@@ -3414,6 +3434,89 @@ ${lista}
   // Tab inicial
   document.querySelectorAll('.tab-btn').forEach((t,i) => t.setAttribute('aria-selected', i===0 ? 'true':'false'));
   document.querySelectorAll('.tab-pane').forEach((p,i) => p.classList.toggle('on', i===0));
+  lsLoad(); renderListas();
+}
+
+
+/* ════════════════════════════════════════════════════════
+   LISTAS DEL EVENTO: por llevar / por hacer
+════════════════════════════════════════════════════════ */
+const LS_KEY = 'ec-listas';
+const LS_NAMES = { llevar:'🎒 Por llevar al evento', hacer:'✅ Por hacer para el evento' };
+let LS = { llevar:[], hacer:[] };
+function lsAll() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { return {}; } }
+function lsEvKey() {
+  const c = S.calc; if (!c) return '';
+  return [(c.service && (c.service.id || c.service.name)) || '', c.cliente, c.fecha, c.p].join('|');
+}
+function lsEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function lsDefaults() {
+  const n = ((S.calc && S.calc.service && S.calc.service.name) || '').toLowerCase();
+  let llevar = ['Mesa y mantel', 'Hielera con hielo', 'Vasos / copas', 'Servilletas', 'Bolsas de basura', 'Extensión eléctrica', 'Mandil y trapos', 'Cambio y terminal de cobro'];
+  let hacer  = ['Confirmar fecha, hora y lugar con el cliente', 'Cobrar anticipo', 'Hacer la lista de compras', 'Comprar ingredientes', 'Preparar jarabes / mezclas', 'Cargar el vehículo', 'Confirmar llegada del personal'];
+  if (/cantarit/.test(n)) llevar.unshift('Cantaritos de barro', 'Popotes', 'Sal y chile', 'Rodajas de limón y naranja', 'Dispensador / garrafón');
+  if (/caf|barra|frapp|chai|moka/.test(n)) llevar.unshift('Máquina de espresso / cafetera', 'Termos con agua caliente', 'Vasos con tapa y popotes', 'Leche', 'Jarabes y polvos preparados', 'Hielo extra');
+  if (/tostil|papas|doritos|botana/.test(n)) llevar.unshift('Bolsas de botana', 'Cucharas y tenedores', 'Salsas y chamoy', 'Pepino, jícama y cacahuates');
+  return { llevar, hacer };
+}
+function lsLoad() {
+  const all = lsAll(), k = lsEvKey(), d = lsDefaults();
+  const tpl = all._tpl;
+  const cur = all[k];
+  const mk = a => a.map(t => ({ t, d:false }));
+  LS = cur ? { llevar:cur.llevar || [], hacer:cur.hacer || [] }
+           : { llevar: mk((tpl && tpl.llevar) || d.llevar), hacer: mk((tpl && tpl.hacer) || d.hacer) };
+}
+function lsSave() {
+  const all = lsAll(); all[lsEvKey()] = LS;
+  const keys = Object.keys(all).filter(x => x !== '_tpl');
+  if (keys.length > 60) delete all[keys[0]];
+  try { localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch (e) {}
+}
+function renderListas() {
+  const w = document.getElementById('ls-wrap'); if (!w) return;
+  w.innerHTML = ['llevar','hacer'].map(k => {
+    const done = LS[k].filter(i => i.d).length;
+    return `<div class="ls-grp"><div class="ls-hd"><h4>${LS_NAMES[k]}</h4><span class="ls-cnt">${done} de ${LS[k].length} listos</span></div>` +
+      LS[k].map((i, ix) => `<div class="ls-it${i.d ? ' done' : ''}"><input type="checkbox" ${i.d ? 'checked' : ''} onchange="lsTog('${k}',${ix})" aria-label="${lsEsc(i.t)}"><span>${lsEsc(i.t)}</span><button onclick="lsDel('${k}',${ix})" aria-label="Quitar">×</button></div>`).join('') +
+      `<div class="ls-add"><input id="ls-in-${k}" type="text" placeholder="Agregar a la lista…" onkeydown="if(event.key==='Enter')lsAdd('${k}')"><button class="btn btn-ghost" onclick="lsAdd('${k}')">＋</button></div>` +
+      `<div class="ls-act">` +
+      (k === 'llevar' ? `<button class="btn btn-ghost" onclick="lsFromCompras()">＋ Traer ingredientes</button>` : '') +
+      `<button class="btn btn-ghost" onclick="lsTpl('${k}')">⭐ Usar como mi plantilla</button>` +
+      `<button class="btn btn-green" onclick="lsShare('${k}')">💬 WhatsApp</button></div></div>`;
+  }).join('');
+}
+function lsTog(k, i) { LS[k][i].d = !LS[k][i].d; lsSave(); renderListas(); }
+function lsDel(k, i) { LS[k].splice(i, 1); lsSave(); renderListas(); }
+function lsAdd(k) {
+  const el = document.getElementById('ls-in-' + k), t = (el.value || '').trim(); if (!t) return;
+  LS[k].push({ t, d:false }); lsSave(); renderListas();
+  const n = document.getElementById('ls-in-' + k); if (n) n.focus();
+}
+function lsFromCompras() {
+  const c = S.calc; if (!c) return;
+  const names = (c.items || []).filter(i => !i.gasto).map(i => {
+    const q = i.totalQty % 1 === 0 ? i.totalQty : i.totalQty.toFixed(1);
+    return `${i.name}: ${q} ${i.unit}`;
+  });
+  const have = new Set(LS.llevar.map(i => i.t));
+  let n = 0; names.forEach(t => { if (!have.has(t)) { LS.llevar.push({ t, d:false }); n++; } });
+  lsSave(); renderListas(); showToast(n ? n + ' ingredientes agregados' : 'Ya estaban todos', '🛒');
+}
+function lsTpl(k) {
+  const all = lsAll(); all._tpl = all._tpl || {};
+  all._tpl[k] = LS[k].map(i => i.t);
+  try { localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch (e) {}
+  showToast('Guardada: tus próximos eventos empiezan con esta lista', '⭐');
+}
+function lsText(k) {
+  const c = S.calc || {};
+  const head = `*${LS_NAMES[k]}*\n🎉 ${(c.service && c.service.name) || 'Evento'}${c.cliente && c.cliente !== 'Evento' ? ' · ' + c.cliente : ''} · ${c.fecha || ''}\n`;
+  return head + LS[k].map(i => (i.d ? '✅ ' : '⬜ ') + i.t).join('\n');
+}
+function lsShare(k) {
+  const txt = k === 'ambas' ? lsText('llevar') + '\n\n' + lsText('hacer') : lsText(k);
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
 /* ════════════════════════════════════════════════════════
@@ -4425,7 +4528,7 @@ renderGastos();
    Lo que guardas en este dispositivo se copia a tu cuenta
    y se carga solo en cualquier otro celular o computadora.
 ════════════════════════════════════════════════════════ */
-var SYNC_KEYS = ['ec-mis-servicios','ec-borradores','ec-precios','ec-neg-eventos','ec-neg-gastos','ec-neg-meta','ec2-hist'];
+var SYNC_KEYS = ['ec-mis-servicios','ec-borradores','ec-precios','ec-neg-eventos','ec-neg-gastos','ec-neg-meta','ec2-hist','ec-listas'];
 var SYNC_ARR  = { 'ec-mis-servicios':1, 'ec-neg-eventos':1, 'ec-neg-gastos':1, 'ec2-hist':1 };
 var SYNC_META = 'ec-sync-meta';
 var _syncApplying = false, _syncOn = false, _syncBusy = false, _syncTimer = null, _syncLastPull = 0, _syncErrShown = false;
@@ -4519,7 +4622,7 @@ function syncMergeVal(k, local, cloud) {
       });
       return JSON.stringify(k === 'ec2-hist' ? out.slice(0, 20) : out);
     }
-    if (k === 'ec-borradores' && A && B && typeof A === 'object') {
+    if ((k === 'ec-borradores' || k === 'ec-listas') && A && B && typeof A === 'object') {
       var o = {}, i;
       for (i in B) o[i] = B[i];
       for (i in A) o[i] = A[i];
