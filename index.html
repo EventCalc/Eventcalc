@@ -524,6 +524,8 @@ input[type=range]::-webkit-slider-thumb {
 @media(max-width:480px) { .btn-row .spacer { display:none; } .btn-row { justify-content:stretch; } .btn-row .btn { flex:1; } }
 
 
+@media(max-width:480px){.hdr{padding:0 8px}.hdr-logo{font-size:.85rem;gap:6px}.hdr-logo .mark{width:24px;height:24px}.hdr .neg-nav-btn{padding:6px 7px;font-size:.66rem;line-height:1.15}.hdr>div[style*="gap:8px"]{gap:4px!important}}
+@media(max-width:480px){.nav-sticky .nav-row .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:.8rem;white-space:nowrap;justify-content:center}.nav-sticky .nav-row .spacer{display:none}}
 /* ─── NAVEGACIÓN PEGADA ABAJO ─── */
 .nav-sticky{position:sticky;bottom:0;z-index:150;margin:var(--sp3) calc(var(--sp2)*-1) 0;padding:10px var(--sp2) calc(10px + env(safe-area-inset-bottom));
   background:var(--bg,#0d0d0d);border-top:1px solid var(--line2);box-shadow:0 -8px 20px rgba(0,0,0,.35);flex-direction:column;align-items:stretch;gap:8px}
@@ -535,7 +537,9 @@ input[type=range]::-webkit-slider-thumb {
 .btn.pulse:not(:disabled){animation:ecpulse 1.4s ease-in-out 3}
 .step-item.clk{cursor:pointer}
 .step-item.clk:hover .step-label{color:var(--t1)}
-.step-help{background:var(--a-dim);border:1px solid var(--a);border-radius:12px;padding:10px 14px;margin-bottom:var(--sp2);font-size:.88rem;color:var(--t1);line-height:1.4}
+.step-top{position:sticky;top:52px;z-index:190;background:var(--bg,#0b0b09);margin:0 calc(var(--sp3)*-1) var(--sp3);padding:10px var(--sp3) 8px;border-bottom:1px solid var(--line2)}
+.step-top .steps{margin-bottom:8px}
+.step-help{background:var(--a-dim);border:1px solid var(--a);border-radius:10px;padding:7px 12px;font-size:.84rem;color:var(--t1);line-height:1.35}
 @media(max-width:480px){.step-label.active{display:inline}}
 /* cuenta / nube */
 .acct-wrap{position:relative}
@@ -1333,7 +1337,8 @@ input[type=range]::-webkit-slider-thumb {
     </p>
   </div>
 
-  <!-- INDICADOR DE PASOS -->
+  <!-- INDICADOR DE PASOS (fijo arriba) -->
+  <div class="step-top">
   <div class="steps" id="steps-bar">
     <div class="step-item clk" onclick="stepClick(1)" role="button" tabindex="0">
       <div class="step-circle active" id="sc1">1</div>
@@ -1352,6 +1357,7 @@ input[type=range]::-webkit-slider-thumb {
   </div>
 
   <div class="step-help" id="step-help"></div>
+  </div>
 
   <!-- ══════════════════════════════════════════════════
        PASO 1 — ELEGIR SERVICIO
@@ -2457,7 +2463,9 @@ function goTo(n) {
 
   if (n === 2) fillP2();
   if (n === 3) renderResults();
-  window.scrollTo({ top:0, behavior:'smooth' });
+  { const pn = document.getElementById('p'+n), st = document.querySelector('.step-top');
+    const y = pn.getBoundingClientRect().top + window.scrollY - 52 - (st ? st.offsetHeight : 0) - 8;
+    window.scrollTo({ top: Math.max(0, y), behavior:'smooth' }); }
   refreshNav();
 }
 function stepClick(n) {
@@ -2470,9 +2478,9 @@ function stepClick(n) {
   }
 }
 const STEP_HELP = {
-  1: '<b>Paso 1 de 3:</b> toca el servicio que vas a cotizar. Luego presiona <b>Continuar</b> (botón abajo).',
-  2: '<b>Paso 2 de 3:</b> pon el número de personas y revisa el precio. Cuando esté listo, presiona <b>Ver lista y ganancia</b> (botón abajo).',
-  3: '<b>Paso 3 de 3:</b> aquí está tu lista de compras y tu ganancia. Guarda el cálculo o ajusta datos con los botones de abajo.'
+  1: '<b>Paso 1 de 3</b> · Elige el servicio y toca <b>Continuar</b> (abajo)',
+  2: '<b>Paso 2 de 3</b> · Pon personas y precio, luego <b>Ver lista y ganancia</b> (abajo)',
+  3: '<b>Paso 3 de 3</b> · Tu lista y ganancia. Guarda o ajusta con los botones de abajo'
 };
 function refreshNav() {
   try {
@@ -3445,6 +3453,8 @@ const LS_KEY = 'ec-listas';
 const LS_NAMES = { llevar:'🎒 Por llevar al evento', hacer:'✅ Por hacer para el evento' };
 let LS = { llevar:[], hacer:[] };
 function lsAll() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { return {}; } }
+function lsSrvKey() { const c = S.calc; return String((c && c.service && (c.service.id || c.service.name)) || ''); }
+function lsSrvName() { const c = S.calc; return (c && c.service && c.service.name) || 'este servicio'; }
 function lsEvKey() {
   const c = S.calc; if (!c) return '';
   return [(c.service && (c.service.id || c.service.name)) || '', c.cliente, c.fecha, c.p].join('|');
@@ -3461,7 +3471,7 @@ function lsDefaults() {
 }
 function lsLoad() {
   const all = lsAll(), k = lsEvKey(), d = lsDefaults();
-  const tpl = all._tpl;
+  const tpl = all._tpl && all._tpl[lsSrvKey()];
   const cur = all[k];
   const mk = a => a.map(t => ({ t, d:false }));
   LS = cur ? { llevar:cur.llevar || [], hacer:cur.hacer || [] }
@@ -3482,7 +3492,7 @@ function renderListas() {
       `<div class="ls-add"><input id="ls-in-${k}" type="text" placeholder="Agregar a la lista…" onkeydown="if(event.key==='Enter')lsAdd('${k}')"><button class="btn btn-ghost" onclick="lsAdd('${k}')">＋</button></div>` +
       `<div class="ls-act">` +
       (k === 'llevar' ? `<button class="btn btn-ghost" onclick="lsFromCompras()">＋ Traer ingredientes</button>` : '') +
-      `<button class="btn btn-ghost" onclick="lsTpl('${k}')">⭐ Usar como mi plantilla</button>` +
+      `<button class="btn btn-ghost" onclick="lsTpl('${k}')">⭐ Plantilla de ${lsEsc(lsSrvName())}</button>` +
       `<button class="btn btn-green" onclick="lsShare('${k}')">💬 WhatsApp</button></div></div>`;
   }).join('');
 }
@@ -3505,9 +3515,10 @@ function lsFromCompras() {
 }
 function lsTpl(k) {
   const all = lsAll(); all._tpl = all._tpl || {};
-  all._tpl[k] = LS[k].map(i => i.t);
+  const sk = lsSrvKey(); all._tpl[sk] = all._tpl[sk] || {};
+  all._tpl[sk][k] = LS[k].map(i => i.t);
   try { localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch (e) {}
-  showToast('Guardada: tus próximos eventos empiezan con esta lista', '⭐');
+  showToast('Guardada para ' + lsSrvName() + ': tus próximos eventos de esta barra empiezan con esta lista', '⭐');
 }
 function lsText(k) {
   const c = S.calc || {};
